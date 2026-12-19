@@ -787,9 +787,10 @@ ${CLOSE_SCRIPT}${CLOSE_BODY}${CLOSE_HTML}`)
       const [lang, setLang] = useState(() => storage.get("forgeai_lang", "en"));
       const t = TRANSLATIONS[lang] || TRANSLATIONS.en;
 
+      const FREE_LIMIT = 2; // free builds per user, change this number to change the limit
       const [buildsLeft, setBuildsLeft] = useState(() => {
         const s = storage.get("forgeai_builds", "");
-        return s !== "" ? parseInt(s, 10) : 20;
+        return s !== "" ? parseInt(s, 10) : FREE_LIMIT;
       });
       const [isPro, setIsPro] = useState(() => storage.get("forgeai_is_pro") === "true");
       const [referralCode] = useState(getInitialRefCode);
@@ -918,7 +919,7 @@ ${CLOSE_SCRIPT}${CLOSE_BODY}${CLOSE_HTML}`)
                 {isPro ? (
                   <><SvgIcon name="crown" className="w-3.5 h-3.5 text-amber-300" /><span>⚡ {t.proUnlimited}</span></>
                 ) : (
-                  <><span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" /><span>{buildsLeft}/20 {t.freeBuilds}</span></>
+                  <><span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" /><span>{buildsLeft}/{Math.max(FREE_LIMIT, buildsLeft)} {t.freeBuilds}</span></>
                 )}
               </button>
               <button onClick={() => setActiveTab("settings")} aria-label="Settings" className="p-2 rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:text-emerald-300">
